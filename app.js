@@ -87,13 +87,18 @@
     saveProgress();
   }
 
-  /* Сборка данных задания: статические поля либо генерация по seed */
+  /* Сборка данных задания: статические поля либо генерация по seed.
+     ИСПРАВЛЕНО: hint и explanation добавлены в базовый набор полей —
+     раньше для статических заданий они терялись, и кнопка «Подсказка»
+     показывала undefined. */
   function buildTask(task) {
     var data = {
       prompt: task.prompt,
       code: task.code || "",
       question: task.question,
-      answer: task.answer
+      answer: task.answer,
+      hint: task.hint,
+      explanation: task.explanation
     };
     if (task.gen) {
       var rnd = mulberry32(seedFor(task.id));
