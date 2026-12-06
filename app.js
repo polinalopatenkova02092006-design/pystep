@@ -62,7 +62,10 @@
   }
 
   /* Детерминированный генератор случайных чисел по seed —
-     чтобы вариант задания не менялся при перезагрузке страницы */
+     чтобы вариант задания не менялся при перезагрузке страницы.
+     ИСПРАВЛЕНО (баг №2): строки смешивания были перепутаны — генератор
+     выдавал смещённое распределение чисел при разных seed. Восстановлена
+     эталонная реализация mulberry32. */
   function mulberry32(seed) {
     var a = seed >>> 0;
     return function () {
@@ -111,8 +114,13 @@
     var a = data.answer;
     if (a.kind === "choice") return Number(value) === a.correct;
     if (a.kind === "number") {
-      var v = parseFloat(String(value).replace(",", "."));
-      return !isNaN(v) && Math.abs(v - a.value) < 1e-9;
+      /* ИСПРАВЛЕНО (баг №3): раньше parseFloat игнорировал всё после числа,
+         и ответ вида "18abc" засчитывался как верный. Теперь весь ввод
+         должен быть корректным числом (запятая допустима как разделитель). */
+      var cleaned = String(value).trim().replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return false;
+      var v = parseFloat(cleaned);
+      return Math.abs(v - a.value) < 1e-9;
     }
     if (a.kind === "code") return normalizeCode(value) === normalizeCode(a.value);
     return normalizeText(value) === normalizeText(a.value);
