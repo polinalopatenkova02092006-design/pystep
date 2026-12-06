@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyStep — интерактивный тренажёр основ Python</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🐍 PyStep</h1>
+    <p class="subtitle">Интерактивный тренажёр основ Python для начинающих</p>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <span id="progressLabel">Решено 0 из 0</span>
+      <button id="resetBtn">Сбросить прогресс</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <script src="tasks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
